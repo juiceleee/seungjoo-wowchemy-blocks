@@ -22,27 +22,45 @@
 {{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
 {{ $avatar_shape := site.Params.features.avatar.shape | default "square" }}
 
+{{/* Show the newest `count` items (set in the homepage block config); the rest go under a toggle. 0 = show all. */}}
+{{ $news := $person.news | default slice }}
+{{ $count := int ($block.content.count | default 0) }}
+{{ $recent := $news }}
+{{ $older := slice }}
+{{ if and (gt $count 0) (gt (len $news) $count) }}
+  {{ $recent = first $count $news }}
+  {{ $older = after $count $news }}
+{{ end }}
+
 <div class="container">
   <div class="row">
       <h2 style="text-align:left;margin-top:0px;padding-top:0px;"><b>News</b></h2>
   </div>
   <div class="col-12">
     <div class="table-responsive">
-      <table cellspacing="0" cellpadding="0" id="newstable">
-          <tr id="newstable">
-              <th></th>
-              <th></th>
-              <th></th>
-          </tr>
-          {{ range $person.news }}
-          {{ $exp := .exp | safeHTML}}
-          {{ $date := .date }}
-          <tr id="newstable">
-              <td id="newstable" style="text-align:left;"><h5 style="padding:0px;margin:0px;">&#x2022; {{ $date }}</h5></td>
-              <td id="newstable" style="text-align:left;"><h5 style="padding:0px;margin:0px;">{{ $exp }}</h5></td>
-          </tr>
-          {{ end }}
+      <table class="newstable">
+        {{ range $recent }}
+        <tr>
+          <td><h5>&#x2022; {{ .date }}</h5></td>
+          <td><h5>{{ .exp | safeHTML }}</h5></td>
+        </tr>
+        {{ end }}
       </table>
     </div>
+    {{ with $older }}
+    <details class="more-toggle">
+      <summary>Show older news ({{ len . }})</summary>
+      <div class="table-responsive">
+        <table class="newstable">
+          {{ range . }}
+          <tr>
+            <td><h5>&#x2022; {{ .date }}</h5></td>
+            <td><h5>{{ .exp | safeHTML }}</h5></td>
+          </tr>
+          {{ end }}
+        </table>
+      </div>
+    </details>
+    {{ end }}
   </div>
 </div>

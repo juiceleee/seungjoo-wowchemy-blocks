@@ -1,64 +1,62 @@
-/* Add your block style here */
+/* Link buttons (Paper, Website, Slides, Code, Video) */
 .btn {
-    background-color: #4765b6; /* Blue background */
-    font-family: Arial, Helvetica, sans-serif;
-    border: none; /* Remove borders */
-    color: white; /* White text */
-    padding: 6px 10px; /* Some padding */
-    font-size: small; /* Set a font size */
-    cursor: pointer; /* Mouse pointer on hover */
-  }
-  
-  /* Darker background on mouse-over */
-  .btn:hover {
-    background-color: RoyalBlue;
-    color: white;
-  }
+  background-color: #4765b6;
+  font-family: Arial, Helvetica, sans-serif;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  font-size: small;
+  cursor: pointer;
+  margin: 0 2px 4px 0;
+}
 
-#publicationul {
+.btn:hover,
+.btn:focus {
+  background-color: RoyalBlue;
+  color: white;
+  text-decoration: none;
+}
+
+.pub-list {
   list-style-type: none;
   margin: 0;
   padding: 0;
 }
 
-// #publicationdiv {
-//   margin-right: 0;
-//   margin-bottom: 20px;
-//   display: flex;
-//   align-items: center;
-// }
-
-#publicationdiv {
+.pub-item > .row {
   margin-bottom: 20px;
 }
 
-#imgdiv {
-    height: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.pub-img {
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-//   br {
-//     display: block; /* makes it have a width */
-//     content: ""; /* clears default height */
-//     margin-top: 5; /* change this to whatever height you want it */
-// }
+/* Venue tag shown before the title, e.g. "ICLR 2026" */
+.pub-venue {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #4765b6;
+  border: 1px solid #4765b6;
+  border-radius: 4px;
+  padding: 0 6px;
+  margin-right: 6px;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
 
-// ul li
-// {
-//     margin-bottom: 20px;
-// }
+.pub-title {
+  color: inherit;
+}
 
-// div + div {
-//     margin-top: 40px;
-// }
-
-// ul {
-//   list-style-type: none;
-//   margin: 0;
-//   padding: 0;
-// }
+.pub-title:hover {
+  color: royalblue;
+  text-decoration: none;
+}
 
 .home-section {
   padding: 30px 0 30px 0;

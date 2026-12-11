@@ -1,39 +1,58 @@
-#newstable{
+.newstable {
     border: none;
     table-layout: auto;
     width: auto;
     height: auto;
-    overflow-x: auto;
 }
 
-#newstable td, #newstable th {
-    margin: 0;  /* Remove margin */
+.newstable td {
+    margin: 0;
     padding: .25rem;
+    border: none;
+    text-align: left;
+    vertical-align: top;
 }
 
-#newstable td:first-child{
+.newstable td:first-child {
     white-space: nowrap;
-    border: none;
 }
 
-#newstable td:nth-child(2){
-    border: none;
-    max-width:100%;
-    white-space:normal;
+.newstable td:nth-child(2) {
+    max-width: 100%;
+    white-space: normal;
     word-wrap: break-word;
-    overflow-x: auto;
 }
 
-#newstable th{
-    border: none;
-    overflow-x: auto;
-}
-
-#newstable h5{
+.newstable h5 {
     margin: 0;
     padding: 0;
 }
 
+/* "Show more" toggles (News, Projects) */
+.more-toggle > summary {
+    cursor: pointer;
+    color: #4765b6;
+    font-weight: 700;
+    margin: 10px 0 6px .25rem;
+    list-style: none;
+}
+
+.more-toggle > summary::-webkit-details-marker {
+    display: none;
+}
+
+.more-toggle > summary::before {
+    content: "\25B8\00a0";
+}
+
+.more-toggle[open] > summary::before {
+    content: "\25BE\00a0";
+}
+
+.more-toggle > summary:hover {
+    color: royalblue;
+}
+
 .home-section {
     padding: 30px 0 30px 0;
-  }
+}

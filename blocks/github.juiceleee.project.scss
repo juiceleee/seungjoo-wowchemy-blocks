@@ -15,13 +15,14 @@
     color: white;
   }
 
-  #projectul {
+  /* .btn, .pub-img and .more-toggle are styled in the publication and news blocks. */
+  .project-list {
     list-style-type: none;
     margin: 0;
     padding: 0;
   }
-  
-  #projectdiv {
+
+  .project-item {
     margin-bottom: 20px;
     display: flex;
     align-items: center;
