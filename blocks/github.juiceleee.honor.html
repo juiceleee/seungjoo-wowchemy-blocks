@@ -1,4 +1,4 @@
-{{/* Wowchemy Blocks: About */}}
+{{/* Wowchemy Blocks: Honors */}}
 {{/* Documentation: https://wowchemy.com/blocks/ */}}
 {{/* License: https://github.com/wowchemy/wowchemy-hugo-themes/blob/main/LICENSE.md */}}
 
@@ -19,33 +19,16 @@
   {{ errorf "Could not find an author page at `%s`. Please check the value of `author` in your About widget and create an associated author page if one does not already exist. See https://wowchemy.com/docs/page-builder/#about " $person_page_path }}
 {{end}}
 {{ $person := $person_page.Params }}
-{{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
-{{ $avatar_shape := site.Params.features.avatar.shape | default "square" }}
 
-<div class="container">
-  <div class="row">
-      <h2 style="text-align:left;margin-bottom:40px;margin-top:0px;padding-top:0px;"><b>Honors</b></h2>
-  </div>
-  <div class="row">
-
-    <ul>
-        {{ range $person.honor }}
-        {{ $name := .name }}
-        {{ $exp := .exp | safeHTML}}
-        {{ $org := .org }}
-        {{ $date := .date }}
-        <li style="margin-bottom:5px;">
-            <div class="article-style">
-                <h5 style="text-align:left;padding:0px;margin:0px;"> <b>{{.name}}</b> </h5>
-                <h6 style="font-weight:normal;text-align:left;padding:0px;margin:0px;">{{ $exp }}, <i>{{ $org }}</i>, {{ $date }}</h6>
-            </div>
-            <!-- <p style="font-size:1.5vw;text-align:left;"><b>{{ $name }}</b></p>
-            <br>
-            <p style="font-size:1vw;text-align:left;">{{ $exp }}, <i>{{ $org }}</i>, {{ $date }}</p>
-            <br> -->
-            
-        </li>
-        {{ end }}
-    </ul>
-  </div>
-</div>
+<h2 class="section-title">{{ $block.content.title | default "Honors" }}</h2>
+<ul class="honor-list">
+  {{ range $person.honor }}
+  <li class="honor-item">
+    <div>
+      <div class="honor-name">{{ .name }}</div>
+      <div class="honor-desc">{{ .exp | safeHTML }}{{ with .org }}, <i>{{ . }}</i>{{ end }}</div>
+    </div>
+    <div class="honor-date">{{ .date }}</div>
+  </li>
+  {{ end }}
+</ul>

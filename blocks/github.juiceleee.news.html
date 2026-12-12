@@ -1,4 +1,4 @@
-{{/* Wowchemy Blocks: About */}}
+{{/* Wowchemy Blocks: News */}}
 {{/* Documentation: https://wowchemy.com/blocks/ */}}
 {{/* License: https://github.com/wowchemy/wowchemy-hugo-themes/blob/main/LICENSE.md */}}
 
@@ -19,8 +19,6 @@
   {{ errorf "Could not find an author page at `%s`. Please check the value of `author` in your About widget and create an associated author page if one does not already exist. See https://wowchemy.com/docs/page-builder/#about " $person_page_path }}
 {{end}}
 {{ $person := $person_page.Params }}
-{{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
-{{ $avatar_shape := site.Params.features.avatar.shape | default "square" }}
 
 {{/* Show the newest `count` items (set in the homepage block config); the rest go under a toggle. 0 = show all. */}}
 {{ $news := $person.news | default slice }}
@@ -32,35 +30,22 @@
   {{ $older = after $count $news }}
 {{ end }}
 
-<div class="container">
-  <div class="row">
-      <h2 style="text-align:left;margin-top:0px;padding-top:0px;"><b>News</b></h2>
-  </div>
-  <div class="col-12">
-    <div class="table-responsive">
-      <table class="newstable">
-        {{ range $recent }}
-        <tr>
-          <td><h5>&#x2022; {{ .date }}</h5></td>
-          <td><h5>{{ .exp | safeHTML }}</h5></td>
-        </tr>
-        {{ end }}
-      </table>
-    </div>
-    {{ with $older }}
-    <details class="more-toggle">
-      <summary>Show older news ({{ len . }})</summary>
-      <div class="table-responsive">
-        <table class="newstable">
-          {{ range . }}
-          <tr>
-            <td><h5>&#x2022; {{ .date }}</h5></td>
-            <td><h5>{{ .exp | safeHTML }}</h5></td>
-          </tr>
-          {{ end }}
-        </table>
-      </div>
-    </details>
-    {{ end }}
-  </div>
-</div>
+{{ define "partials/inline/juiceleee-news-list.html" }}
+<ul class="news-list">
+  {{ range . }}
+  <li>
+    <span class="news-date">{{ .date }}</span>
+    <span class="news-text">{{ .exp | safeHTML }}</span>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}
+
+<h2 class="section-title">{{ $block.content.title | default "News" }}</h2>
+{{ partial "inline/juiceleee-news-list.html" $recent }}
+{{ with $older }}
+<details class="more-toggle">
+  <summary>Show older news ({{ len . }})</summary>
+  {{ partial "inline/juiceleee-news-list.html" . }}
+</details>
+{{ end }}

@@ -20,7 +20,6 @@
 {{end}}
 {{ $person := $person_page.Params }}
 {{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
-{{ $avatar_shape := site.Params.features.avatar.shape | default "square" }}
 
 <!-- About widget -->
 <head>
@@ -31,53 +30,27 @@
   <div class="col-12 col-lg-4">
     <div id="profile">
 
-      {{ if site.Params.features.avatar.gravatar }}
-      <img class="avatar">
-      {{ else if $avatar }}
-      {{ $avatar_image := $avatar}}
-      <img width="350" src="{{ $avatar_image.RelPermalink }}" alt="{{$person_page.Title}}">
+      {{ with $avatar }}
+      <img class="profile-photo" src="{{ .RelPermalink }}" alt="{{ $person.first_name }} {{ $person.last_name }}">
       {{ end }}
 
-      <div class="portrait-title">
+      {{ with $person.role }}<p class="profile-role">{{ . | markdownify | emojify }}</p>{{ end }}
 
-        <h2>
-          {{- if $person.name_pronunciation -}}
-            <ruby>
-              <rb>{{ $person_page.Title }}</rb>
-              <rt>{{ $person.name_pronunciation }}</rt>
-            </ruby>
-          {{- else -}}
-            {{- $person_page.Title -}}
-          {{- end -}}
-        </h2>
-
-        {{ with $person.role }}<h5 style="color:black;">
-          {{ . | markdownify | emojify }}</h5>{{ end }}
-
-      </div>
-
-      <ul class="linked-icon" aria-hidden="true">
+      {{/* Icon-only links; the name is in the tooltip and for screen readers.
+           Set `icon: x` for the X logo, which Font Awesome 6.4 doesn't have. */}}
+      <ul class="social-links">
         {{ range $person.social }}
-        <!-- {{ $pack := or .icon_pack "fas" }}
-        {{ $pack_prefix := $pack }}
-        {{ if in (slice "fab" "fas" "far" "fal") $pack }}
-          {{ $pack_prefix = "fa" }}
-        {{ end }} -->
-        {{ $pack := .icon_pack }}
-        {{ $icon := .icon }}
         {{ $link := .link }}
-        {{ $name := .name }}
         {{ $scheme := (urls.Parse $link).Scheme }}
-        {{ $target := "" }}
-        {{ if not $scheme }}
-          {{ $link = .link | relLangURL }}
-        {{ else if in (slice "http" "https") $scheme }}
-          {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
-        {{ end }}
+        {{ $ext := in (slice "http" "https") $scheme }}
+        {{ if not $scheme }}{{ $link = relLangURL $link }}{{ end }}
         <li>
-          <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} aria-label="{{ .icon }}">
-            <!-- <i class="{{ $pack }} {{ $pack_prefix }}-{{ .icon }} small-icon"></i> {{ $name }} -->
-            <i class="{{ $pack }} {{ $icon }}"></i> {{ $name }}
+          <a href="{{ $link | safeURL }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }} title="{{ .name }}" aria-label="{{ .name }}">
+            {{- if eq .icon "x" -}}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+            {{- else -}}
+            <i class="{{ .icon_pack }} {{ .icon }}" aria-hidden="true"></i>
+            {{- end -}}
           </a>
         </li>
         {{ end }}
@@ -87,14 +60,13 @@
   </div>
   <div class="col-12 col-lg-8">
 
-    {{/* Only display widget title in explicit instances of about widget, not in author pages. */}}
-    {{ with $block.content.title }}<h2><b>{{ . | markdownify | emojify }}</b></h2>{{ end }}
+    {{ with $block.content.title }}<h2 class="intro-name">{{ . | markdownify | emojify }}</h2>{{ end }}
 
-    {{with $person.interests}} <h6>{{ . | markdownify | emojify }}</h6>{{end}}
+    {{ with $person.interests }}<p class="intro-interests">{{ . | markdownify | emojify }}</p>{{ end }}
 
     {{ with $person_page.Content }}
     <div class="article-style">
-      {{ . | safeHTML}}
+      {{ . | safeHTML }}
     </div>
     {{ end }}
 

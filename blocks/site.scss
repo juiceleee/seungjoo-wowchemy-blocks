@@ -1,0 +1,193 @@
+/* Shared layout and components.
+   Wowchemy concatenates every .scss file in this folder into one stylesheet,
+   so rules here apply to all blocks. Block-specific rules live next to each block. */
+
+/* One centered column for the navbar, every section, and the footer. */
+#navbar-main > .container-xl,
+.home-section > .container,
+.page-footer > .container {
+  max-width: 1000px;
+}
+
+.home-section {
+  padding: 40px 0;
+}
+
+.section-title {
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+
+.section-subtitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 32px 0 16px;
+}
+
+/* Paper / project entries: thumbnail on the left, details on the right. */
+.pub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pub-item {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+.pub-thumb {
+  aspect-ratio: 16 / 10;
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pub-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 0;
+}
+
+.pub-venue {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #4765b6;
+  border: 1px solid #4765b6;
+  border-radius: 4px;
+  padding: 0 6px;
+  margin-bottom: 6px;
+}
+
+.pub-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.pub-title a {
+  color: inherit;
+}
+
+.pub-title a:hover,
+.pub-title a:focus {
+  color: #4765b6;
+  text-decoration: none;
+}
+
+.pub-desc {
+  font-size: 0.95rem;
+  font-style: italic;
+  margin: 0 0 4px;
+}
+
+.pub-authors {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #444;
+  margin: 0 0 6px;
+}
+
+/* Own name in author lists: bold and dark, so it doesn't read as a link. */
+.pub-authors b {
+  color: #111;
+}
+
+.pub-award {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #9a6700;
+  margin: 0 0 6px;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 10px;
+  color: #3b5aa8;
+  background: #f4f6fb;
+  border: 1px solid #c9d3ea;
+  border-radius: 4px;
+}
+
+.pub-btn:hover,
+.pub-btn:focus {
+  color: #fff;
+  background: #4765b6;
+  border-color: #4765b6;
+  text-decoration: none;
+}
+
+@media (max-width: 767.98px) {
+  .pub-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Wider and shorter on phones so each paper takes less scrolling. */
+  .pub-thumb {
+    max-width: 360px;
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* "Show more" toggles (News, course projects) */
+.more-toggle > summary {
+  cursor: pointer;
+  color: #4765b6;
+  font-weight: 700;
+  margin: 12px 0 8px;
+  list-style: none;
+}
+
+.more-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-toggle > summary::before {
+  content: "\25B8\00a0";
+}
+
+.more-toggle[open] > summary::before {
+  content: "\25BE\00a0";
+}
+
+.more-toggle > summary:hover {
+  color: royalblue;
+}
+
+.more-toggle[open] > summary {
+  margin-bottom: 20px;
+}
+
+/* The theme draws a left border on paragraphs inside <details> (meant for spoilers). */
+.more-toggle p {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}

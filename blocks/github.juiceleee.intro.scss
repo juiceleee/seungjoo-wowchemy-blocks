@@ -1,45 +1,85 @@
-/* Add your block style here */
 img {
-    margin: auto;
+  margin: auto;
 }
 
-.linked-icon {
-    list-style: none; /* Remove bullets from the list */
-    padding: 0;
-    margin: 0;
-  }
-  
-  .linked-icon li {
-    display: inline-block; /* Align items horizontally */
-    margin-right: 15px; /* Add space between items */
-  }
-  
-  .linked-icon a {
-    text-decoration: none; /* Remove underline by default */
-    color: black; /* Default color */
-    transition: color 0.3s ease; /* Smooth color and text-decoration transition */
-  }
-  
-  .linked-icon a:hover {
-    color: royalblue; /* Change color on hover */
-  }
-  
-  .linked-icon i {
-    margin-right: 4px; /* Add space between icon and text */
-  }
-  
-  .article-style span {
-    font-weight: 900 !important; /* or 700, 800 depending on what your font supports */
+/* The theme pads #profile by 30px; drop the top padding so the photo lines up with the name. */
+#profile {
+  text-align: center;
+  padding: 0 10px;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 6px;
+}
+
+.profile-role {
+  font-weight: 700;
+  margin: 14px 0 0;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d7dce6;
+  border-radius: 50%;
+  color: #333;
+  font-size: 1.15rem;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus {
+  color: #fff;
+  background: #4765b6;
+  border-color: #4765b6;
+  text-decoration: none;
+}
+
+.social-links svg {
+  width: 16px;
+  height: 16px;
+}
+
+.intro-name {
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.intro-interests {
+  font-weight: 700;
+  color: #555;
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+.article-style span {
+  font-weight: 900 !important;
 }
 
 /* On phones/tablets, keep the photo small so the name and bio are visible without scrolling. */
 @media (max-width: 991.98px) {
-  #profile img {
+  .profile-photo {
     max-width: 200px;
-    height: auto;
   }
-}
 
-.home-section {
-  padding: 30px 0 30px 0;
+  #profile {
+    margin-bottom: 28px;
+  }
 }

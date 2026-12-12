@@ -1,4 +1,4 @@
-{{/* Wowchemy Blocks: About */}}
+{{/* Wowchemy Blocks: Miscellaneous (photos, plus an optional course-projects toggle) */}}
 {{/* Documentation: https://wowchemy.com/blocks/ */}}
 {{/* License: https://github.com/wowchemy/wowchemy-hugo-themes/blob/main/LICENSE.md */}}
 
@@ -19,22 +19,25 @@
   {{ errorf "Could not find an author page at `%s`. Please check the value of `author` in your About widget and create an associated author page if one does not already exist. See https://wowchemy.com/docs/page-builder/#about " $person_page_path }}
 {{end}}
 {{ $person := $person_page.Params }}
-{{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
-{{ $avatar_shape := site.Params.features.avatar.shape | default "square" }}
 
-<div class="container">
-    <div class="row">
-        <h2 style="text-align:left;margin-top:0px;padding-top:0px;"><b>Miscellaneous</b></h2>
-    </div>
-    <div class="row">
-        <div class="col-12" style="text-align:center;">
-            {{ range $person.miscellaneous }}
-            {{ $img := .img}}
-            {{ $name := .name }}
-            {{ $desc := .desc }}
-            <img width="600" src="{{ $img }}" alt="{{ $name }}" style="display:block; margin:auto;">
-            <h5 style="margin-top:10px;">{{ $desc }}</h5>
-            {{end}}
-        </div>
-    </div>
-</div>
+<h2 class="section-title">{{ $block.content.title | default "Miscellaneous" }}</h2>
+
+{{ range $person.miscellaneous }}
+<figure class="misc-photo">
+  <img src="{{ relURL .img }}" alt="{{ .name }}" loading="lazy">
+  {{ with .desc }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{ end }}
+
+{{/* Set `projects_summary` in the homepage block config to list the author's projects under a toggle. */}}
+{{ with $block.content.projects_summary }}
+{{ $projects := $person.project | default slice }}
+<details class="more-toggle">
+  <summary>{{ . }} ({{ len $projects }})</summary>
+  <ul class="pub-list">
+    {{ range $projects }}
+    {{ partial "blocks/github.juiceleee.entry.html" (dict "item" . "pdf_label" "Report") }}
+    {{ end }}
+  </ul>
+</details>
+{{ end }}

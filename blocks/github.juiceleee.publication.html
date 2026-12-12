@@ -23,56 +23,15 @@
 {{/* Sections render in this order. Each reads a list from the author page front matter. */}}
 {{ $sections := slice (dict "title" "Preprints" "items" $person.preprint) (dict "title" "Conference papers" "items" $person.paper) (dict "title" "Demo & workshop papers" "items" $person.demo) }}
 
-{{/* Link buttons: front matter key, Font Awesome icon, label. */}}
-{{ $buttons := slice (slice "pdf" "fa-file-lines" "Paper") (slice "website" "fa-house" "Website") (slice "slide" "fa-file-powerpoint" "Slides") (slice "code" "fa-code" "Code") (slice "video" "fa-film" "Video") }}
+<h2 class="section-title">{{ $block.content.title }}</h2>
 
-<div class="container">
-  <div class="row">
-    <h2 style="text-align:left;margin-top:0px;padding-top:0px;"><b>{{ $block.content.title }}</b></h2>
-  </div>
-
-  {{ range $section := $sections }}
-  {{ with $section.items }}
-  <div class="row" style="margin-bottom:20px;">
-    <h3 style="text-align:left;"><b>{{ $section.title }}</b></h3>
-  </div>
-  <div class="row" style="display:block;">
-    <ul class="pub-list">
-      {{ range $item := . }}
-      {{ $title_href := "" }}
-      {{ $title_ext := false }}
-      {{ with $item.pdf }}
-        {{ $title_ext = in (slice "http" "https") (urls.Parse .).Scheme }}
-        {{ $title_href = cond $title_ext . (relURL .) }}
-      {{ end }}
-      <li class="pub-item">
-        <div class="row">
-          <div class="col-auto-12 col-lg-4 pub-img">
-            {{ with $item.img }}<img width="300" src="{{ relURL . }}" alt="{{ $item.name | plainify }}" loading="lazy">{{ end }}
-          </div>
-          <div class="col-12 col-lg-8">
-            <h5 style="text-align:left;">
-              {{ with $item.venue }}<span class="pub-venue">{{ . }}</span>{{ end }}
-              <b>{{ if $title_href }}<a class="pub-title" href="{{ $title_href }}"{{ if $title_ext }} target="_blank" rel="noopener"{{ end }}>{{ $item.name | safeHTML }}</a>{{ else }}{{ $item.name | safeHTML }}{{ end }}</b>
-            </h5>
-            <h6 style="font-weight:normal;text-align:left;">{{ $item.author | safeHTML }}</h6>
-
-            {{ with $item.award }}
-            <h6 style="text-align:left;"><i class="fa-solid fa-trophy"></i><b>&nbsp;{{ . }}</b></h6>
-            {{ end }}
-
-            {{ range $b := $buttons }}
-            {{ with index $item (index $b 0) }}
-            {{ $ext := in (slice "http" "https") (urls.Parse .).Scheme }}
-            <a class="btn" href="{{ cond $ext . (relURL .) }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}><i class="fa-solid {{ index $b 1 }}"></i> {{ index $b 2 }}</a>
-            {{ end }}
-            {{ end }}
-          </div>
-        </div>
-      </li>
-      {{ end }}
-    </ul>
-  </div>
+{{ range $section := $sections }}
+{{ with $section.items }}
+<h3 class="section-subtitle">{{ $section.title }}</h3>
+<ul class="pub-list">
+  {{ range $item := . }}
+  {{ partial "blocks/github.juiceleee.entry.html" (dict "item" $item "pdf_label" "Paper") }}
   {{ end }}
-  {{ end }}
-</div>
+</ul>
+{{ end }}
+{{ end }}

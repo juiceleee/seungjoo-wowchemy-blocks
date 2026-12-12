@@ -1,4 +1,4 @@
-{{/* Wowchemy Blocks: About */}}
+{{/* Wowchemy Blocks: Projects */}}
 {{/* Documentation: https://wowchemy.com/blocks/ */}}
 {{/* License: https://github.com/wowchemy/wowchemy-hugo-themes/blob/main/LICENSE.md */}}
 
@@ -19,53 +19,21 @@
   {{ errorf "Could not find an author page at `%s`. Please check the value of `author` in your About widget and create an associated author page if one does not already exist. See https://wowchemy.com/docs/page-builder/#about " $person_page_path }}
 {{end}}
 {{ $person := $person_page.Params }}
-{{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
-{{ $avatar_shape := site.Params.features.avatar.shape | default "square" }}
 
-{{/* Link buttons: front matter key, Font Awesome icon, label. */}}
-{{ $buttons := slice (slice "pdf" "fa-file-lines" "Report") (slice "website" "fa-house" "Website") (slice "slide" "fa-file-powerpoint" "Slides") (slice "code" "fa-code" "Code") (slice "video" "fa-film" "Video") }}
 {{/* Set `collapsed: true` in the homepage block config to hide the list behind a toggle. */}}
 {{ $collapsed := $block.content.collapsed | default false }}
 {{ $projects := $person.project | default slice }}
 
-<div class="container">
-  <div class="row">
-    <h2 style="text-align:left;margin-top:0px;padding-top:0px;"><b>{{$block.content.title}}</b></h2>
-  </div>
-  {{ if $collapsed }}
-  <details class="more-toggle">
-    <summary>{{ $block.content.summary | default (printf "Show %d projects" (len $projects)) }}</summary>
+<h2 class="section-title">{{ $block.content.title }}</h2>
+{{ if $collapsed }}
+<details class="more-toggle">
+  <summary>{{ $block.content.summary | default (printf "Show %d projects" (len $projects)) }}</summary>
+{{ end }}
+<ul class="pub-list">
+  {{ range $projects }}
+  {{ partial "blocks/github.juiceleee.entry.html" (dict "item" . "pdf_label" "Report") }}
   {{ end }}
-  <div class="row">
-    <ul class="project-list">
-      {{ range $item := $projects }}
-      <li>
-        <div class="row project-item">
-          <div class="col-auto-12 col-lg-4 pub-img">
-            {{ with $item.img }}<img width="300" src="{{ relURL . }}" alt="{{ $item.name | plainify }}" loading="lazy">{{ end }}
-          </div>
-          <div class="col-12 col-lg-8">
-            <h5 style="text-align:left;"><b>{{ with $item.page }}<a href="{{ . }}" class="titlehref"><i class="fa-solid fa-link"></i>&nbsp;{{ $item.name }}</a>{{ else }}{{ $item.name }}{{ end }}</b></h5>
-            <h6 style="font-weight:normal;text-align:left;"><i>{{ $item.desc }}</i></h6>
-            <h6 style="font-weight:normal;text-align:left;">{{ $item.author | safeHTML }}</h6>
-
-            {{ with $item.award }}
-            <h6 style="text-align:left;"><i class="fa-solid fa-trophy"></i><b>&nbsp;{{ . }}</b></h6>
-            {{ end }}
-
-            {{ range $b := $buttons }}
-            {{ with index $item (index $b 0) }}
-            {{ $ext := in (slice "http" "https") (urls.Parse .).Scheme }}
-            <a class="btn" href="{{ cond $ext . (relURL .) }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}><i class="fa-solid {{ index $b 1 }}"></i> {{ index $b 2 }}</a>
-            {{ end }}
-            {{ end }}
-          </div>
-        </div>
-      </li>
-      {{ end }}
-    </ul>
-  </div>
-  {{ if $collapsed }}
-  </details>
-  {{ end }}
-</div>
+</ul>
+{{ if $collapsed }}
+</details>
+{{ end }}

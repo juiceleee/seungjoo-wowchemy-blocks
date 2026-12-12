@@ -1,0 +1,38 @@
+{{/* One paper or project entry: thumbnail, venue, title, authors, award, link buttons.
+     Not a block. Called by the publication, project and miscellaneous blocks.
+     Input: dict with "item" (front matter entry) and "pdf_label" (button label for `pdf`). */}}
+{{ $item := .item }}
+
+{{/* Link buttons: front matter key, Font Awesome icon, label. */}}
+{{ $buttons := slice (slice "pdf" "fa-file-lines" (.pdf_label | default "Paper")) (slice "website" "fa-house" "Website") (slice "slide" "fa-file-powerpoint" "Slides") (slice "code" "fa-code" "Code") (slice "video" "fa-film" "Video") }}
+
+{{/* The title links to the project page if there is one, otherwise to the paper. */}}
+{{ $title_href := $item.page | default $item.pdf | default "" }}
+{{ $title_ext := false }}
+{{ with $title_href }}
+  {{ $title_ext = in (slice "http" "https") (urls.Parse .).Scheme }}
+  {{ if not $title_ext }}{{ $title_href = relURL . }}{{ end }}
+{{ end }}
+
+<li class="pub-item">
+  <div class="pub-thumb">
+    {{ with $item.img }}<img src="{{ relURL . }}" alt="{{ $item.name | plainify }}" loading="lazy">{{ end }}
+  </div>
+  <div class="pub-body">
+    {{ with $item.venue }}<span class="pub-venue">{{ . }}</span>{{ end }}
+    <h4 class="pub-title">
+      {{ if $title_href }}<a href="{{ $title_href }}"{{ if $title_ext }} target="_blank" rel="noopener"{{ end }}>{{ $item.name | safeHTML }}</a>{{ else }}{{ $item.name | safeHTML }}{{ end }}
+    </h4>
+    {{ with $item.desc }}<p class="pub-desc">{{ . | safeHTML }}</p>{{ end }}
+    {{ with $item.author }}<p class="pub-authors">{{ . | safeHTML }}</p>{{ end }}
+    {{ with $item.award }}<p class="pub-award"><i class="fa-solid fa-trophy"></i>&nbsp;{{ . }}</p>{{ end }}
+    <div class="pub-links">
+      {{ range $b := $buttons }}
+      {{ with index $item (index $b 0) }}
+      {{ $ext := in (slice "http" "https") (urls.Parse .).Scheme }}
+      <a class="pub-btn" href="{{ cond $ext . (relURL .) }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}><i class="fa-solid {{ index $b 1 }}"></i>{{ index $b 2 }}</a>
+      {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</li>
